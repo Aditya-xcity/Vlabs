@@ -1,0 +1,419 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: #000;
+    padding: 20px;
+    min-height: 100vh;
+    margin: 0;
+    position: relative;
+    overflow-x: hidden;
+}
+
+/* Ghost Mouse Background Container */
+#ghost-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    pointer-events: none;
+}
+
+#ghost-container canvas {
+    width: 100%;
+    height: 100%;
+}
+
+.container-fluid {
+    max-width: 1400px;
+    margin: 0 auto;
+    background: rgba(255, 255, 255, 0.95);
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+    position: relative;
+    z-index: 10;
+    backdrop-filter: blur(10px);
+}
+
+h1 {
+    text-align: center;
+    color: #2c3e50;
+    margin-bottom: 30px;
+    font-size: 2.5em;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+/* Reaction Chamber */
+.reaction-chamber {
+    background: white;
+    padding: 25px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.reaction-chamber h2 {
+    text-align: center;
+    color: #34495e;
+    margin-bottom: 20px;
+    font-size: 1.5em;
+}
+
+.reaction-panel {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.element-controller {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+
+.element-slot {
+    width: 120px;
+    height: 120px;
+    border: 3px solid #ccc;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 3em;
+    font-weight: bold;
+    cursor: pointer;
+    background: white;
+    transition: all 0.3s;
+    color: #333;
+}
+
+.element-slot:hover {
+    border-color: #3498db;
+    transform: scale(1.05);
+}
+
+.element-slot.active {
+    border-color: #2ecc71;
+    background: #e8f8f5;
+    box-shadow: 0 0 15px rgba(46, 204, 113, 0.5);
+}
+
+.qty-control {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.qty-control label {
+    font-weight: bold;
+    color: #555;
+}
+
+.qty-control input {
+    width: 50px;
+    padding: 5px;
+    text-align: center;
+    border: 2px solid #ddd;
+    border-radius: 5px;
+    font-size: 1em;
+}
+
+.arrow-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.arrow-buttons button {
+    width: 25px;
+    height: 20px;
+    padding: 0;
+    border: 1px solid #ccc;
+    background: #f0f0f0;
+    cursor: pointer;
+    font-size: 0.7em;
+    border-radius: 3px;
+}
+
+.arrow-buttons button:hover {
+    background: #e0e0e0;
+}
+
+.operator {
+    font-size: 2.5em;
+    font-weight: bold;
+    color: #34495e;
+}
+
+.result-box {
+    width: 200px;
+    min-height: 120px;
+    border: 3px solid #3498db;
+    border-radius: 10px;
+    background: white;
+    padding: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    font-size: 1.1em;
+    font-weight: 500;
+    color: #2c3e50;
+}
+
+/* React Button */
+.react-button {
+    display: block;
+    margin: 20px auto;
+    padding: 15px 40px;
+    font-size: 1.3em;
+    font-weight: bold;
+    color: white;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: all 0.3s;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.react-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+}
+
+.react-button:active {
+    transform: translateY(0);
+}
+
+/* Periodic Table */
+.periodic-table-section {
+    margin-bottom: 30px;
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.periodic-table-container {
+    margin: 0 auto;
+    padding: 10px;
+    max-width: 100%;
+    overflow-x: auto;
+}
+
+.periodic-table {
+    display: grid;
+    grid-template-columns: repeat(18, minmax(50px, 1fr));
+    gap: 4px;
+    padding: 10px;
+    width: 100%;
+    min-width: 900px;
+}
+
+.element {
+    border: 0px solid #ccc;
+    border-radius: 6px;
+    text-align: center;
+    padding: 5px 3px;
+    background: #f8f9fa;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.12);
+    height: 70px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    min-width: 0;
+}
+
+.element:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.3);
+}
+
+.element::before {
+    content: '';
+    position: absolute;
+    top: -3px;
+    left: -3px;
+    width: calc(100% + 6px);
+    height: calc(100% + 6px);
+    border-radius: 10px;
+    border: 3px solid transparent;
+    background: linear-gradient(45deg, #ff416c, #ff4b2b, #ffba08, #ffe047);
+    background-size: 300% 300%;
+    z-index: -1;
+    animation: borderGlow 2s linear infinite;
+    opacity: 0;
+}
+
+.element:hover::before {
+    opacity: 1;
+}
+
+@keyframes borderGlow {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+.element .atomic-number {
+    font-size: 0.65rem;
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    font-weight: 600;
+    opacity: 0.7;
+}
+
+.element .symbol {
+    font-size: 1.4rem;
+    font-weight: 700;
+    margin-top: 5px;
+    margin-bottom: 2px;
+    line-height: 1;
+}
+
+.element .name {
+    font-size: 0.65rem;
+    text-align: center;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 100%;
+    line-height: 1;
+}
+
+/* Element Type Colors */
+.alkali-metal { background: #FF6666; }
+.alkaline-earth-metal { background: #FFD700; }
+.transition-metal { background: #ADD8E6; }
+.post-transition-metal { background: #90EE90; }
+.metalloid { background: #FFC0CB; }
+.nonmetal { background: #FFA07A; }
+.noble-gas { background: #BA55D3; color: white; }
+.lanthanide { background: #FFE4B5; }
+.actinide { background: #E6E6FA; }
+.unknown { background: #D3D3D3; }
+
+/* Legend */
+.legend {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.legend h3 {
+    text-align: center;
+    color: #34495e;
+    margin-bottom: 15px;
+}
+
+.legend-items {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 15px;
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.9em;
+}
+
+.color-box {
+    width: 20px;
+    height: 20px;
+    border: 1px solid #333;
+    border-radius: 3px;
+}
+
+/* Responsive Design */
+@media (max-width: 1200px) {
+    .element .name {
+        display: none;
+    }
+    
+    .element {
+        height: 60px;
+    }
+    
+    .element .symbol {
+        font-size: 1.2rem;
+        margin-top: 15px;
+    }
+}
+
+@media (max-width: 992px) {
+    .periodic-table {
+        grid-template-columns: repeat(18, minmax(45px, 1fr));
+        min-width: 810px;
+    }
+    
+    .element {
+        height: 55px;
+    }
+    
+    .element .symbol {
+        font-size: 1.1rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .reaction-panel {
+        flex-direction: column;
+    }
+    
+    .periodic-table {
+        grid-template-columns: repeat(18, minmax(40px, 1fr));
+        min-width: 720px;
+        gap: 3px;
+    }
+    
+    .element {
+        height: 50px;
+    }
+    
+    .element .symbol {
+        font-size: 1rem;
+    }
+    
+    .element .atomic-number {
+        font-size: 0.55rem;
+    }
+}
+
+@media (max-width: 576px) {
+    .periodic-table {
+        grid-template-columns: repeat(18, minmax(35px, 1fr));
+        min-width: 630px;
+        gap: 2px;
+    }
+    
+    .element {
+        height: 45px;
+    }
+    
+    .element .symbol {
+        font-size: 0.9rem;
+        margin-top: 12px;
+    }
+}
